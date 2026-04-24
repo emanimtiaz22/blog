@@ -1,0 +1,52 @@
+[
+  {
+    "id": "1",
+    "title": "Sunset Dreams",
+    "content": "There is something magical about golden hour. The way sunlight dances through leaves, painting everything in warm hues of orange and gold. Watching sunsets has become my daily meditation. It reminds me that endings can be beautiful. Take time today to watch the sun go down. The sky never repeats itself - each sunset is a unique masterpiece, just like our lives. Find a quiet spot, watch the colors change, and let yourself feel at peace. You might discover something beautiful about yourself in those quiet moments.",
+    "author": "Sarah Mitchell",
+    "createdAt": "2026-04-15",
+    "tags": ["nature", "peace", "sunset"],
+    "image": "https://picsum.photos/id/15/400/300",
+    "excerpt": "There is something magical about golden hour..."
+  },
+  {
+    "id": "2",
+    "title": "Morning Rituals",
+    "content": "How you start your morning sets the tone for everything that follows. I used to wake up and immediately check my phone - diving into others' realities before grounding in my own. Now, my mornings are sacred. I wake early, drink water, stretch, journal three things I am grateful for, and sit in silence for ten minutes. This simple ritual has transformed my life. Try designing your own morning ritual - even five minutes can make a difference. Your future self will thank you.",
+    "author": "Lisa Thompson",
+    "createdAt": "2026-04-13",
+    "tags": ["morning", "wellness", "routine"],
+    "image": "https://picsum.photos/id/20/400/300",
+    "excerpt": "How you start your morning sets the tone..."
+  },
+  {
+    "id": "3",
+    "title": "Travel Light",
+    "content": "Three years of solo travel taught me that we need far less than we think. I have lived out of a backpack for months, carrying only essentials. The freedom of traveling light extends beyond luggage - it is a mindset. We carry emotional baggage too - grudges, fears, expectations. Travel taught me to let go. Every new destination is a chance to reinvent yourself, to leave behind what does not serve you. Whether you are planning a trip or just moving through life, ask yourself: what can I leave behind to move forward more freely?",
+    "author": "Alex Rivera",
+    "createdAt": "2026-04-12",
+    "tags": ["travel", "freedom", "adventure"],
+    "image": "https://picsum.photos/id/104/400/300",
+    "excerpt": "Three years of solo travel taught me..."
+  },
+  {
+    "id": "4",
+    "title": "The Healing Power of Nature",
+    "content": "Nature does not rush, yet everything gets accomplished. Time spent in forests, mountains, or by the sea is never wasted. I have found that time in nature is the best medicine for a tired mind. There is scientific proof - being in nature reduces cortisol, lowers blood pressure, and improves mood. But you do not need studies to feel the difference. The sound of birds, the smell of pine, the feeling of soil beneath your feet - these things reconnect us to something larger than ourselves. Even a walk in a city park can work wonders. Nature is always there, waiting to heal you. All you have to do is show up.",
+    "author": "Maria Garcia",
+    "createdAt": "2026-04-11",
+    "tags": ["nature", "healing", "outdoors"],
+    "image": "https://picsum.photos/id/96/400/300",
+    "excerpt": "Nature does not rush, yet everything gets accomplished..."
+  },
+  {
+    "id": "5",
+    "title": "Coffee Shop Chronicles",
+    "content": "Coffee shops are the heartbeat of every neighborhood. Each one has its own personality - the barista who remembers your order, the worn leather chairs, the soft jazz playing in background. I have written some of my best work in cafes, fueled by espresso and ambient chatter. There is comfort in being alone together, strangers sharing a space but respecting each other's worlds. Next time you visit your local coffee shop, take a moment to appreciate the little things - the steam rising from your cup, the barista's art in your latte, the stories happening around you.",
+    "author": "James Wilson",
+    "createdAt": "2026-04-14",
+    "tags": ["coffee", "writing", "culture"],
+    "image": "https://picsum.photos/id/30/400/300",
+    "excerpt": "Coffee shops are the heartbeat of every neighborhood..."
+  }
+]

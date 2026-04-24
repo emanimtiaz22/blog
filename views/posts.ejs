@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %> - My Blog</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">?? My Blog</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/posts">All Posts</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/posts/new">Create</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>All Posts (<%= posts.length %>)</h1>
+        <div class="posts-grid">
+            <% posts.forEach(post => { %>
+                <div class="post-card">
+                    <% if(post.image) { %>
+                        <div class="card-image">
+                            <img src="<%= post.image %>" onclick="openLightbox('<%= post.image %>')">
+                        </div>
+                    <% } %>
+                    <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+                    <div class="post-meta"><span><%= post.author %></span> <span><%= post.createdAt %></span></div>
+                    <p class="excerpt"><%= post.excerpt %></p>
+                    <a href="/posts/<%= post.id %>" class="btn btn-secondary">Read More</a>
+                </div>
+            <% }) %>
+        </div>
+    </main>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <footer><div class="container"><p>&copy; 2026 My Blog</p></div></footer>
+
+    <script>
+        function openLightbox(img) {
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lightbox-img').src = img;
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

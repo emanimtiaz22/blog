@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - My Blog</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">?? My Blog</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/posts">All Posts</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/posts/new">Create</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="post-full">
+            <h1><%= post.title %></h1>
+            
+            <div class="post-meta">
+                <span>?? By <%= post.author %></span>
+                <span>?? <%= post.createdAt %></span>
+            </div>
+            
+            <% if (post.image) { %>
+                <div class="post-image-container">
+                    <img src="<%= post.image %>" alt="<%= post.title %>" class="post-single-image" onclick="openLightbox('<%= post.image %>')">
+                    <div class="image-hint">?? Click image to enlarge</div>
+                </div>
+            <% } %>
+            
+            <div class="post-content">
+                <%= post.content.replace(/\n/g, '<br>') %>
+            </div>
+            
+            <div class="post-actions">
+                <a href="/posts/<%= post.id %>/edit" class="btn btn-primary">?? Edit</a>
+                <form action="/api/posts/<%= post.id %>?_method=DELETE" method="POST" style="display:inline;" onsubmit="return confirm('Delete this post?');">
+                    <button type="submit" class="btn btn-danger">??? Delete</button>
+                </form>
+            </div>
+            
+            <a href="/" class="btn btn-secondary">? Back to Home</a>
+        </article>
+    </main>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 My Blog</p>
+        </div>
+    </footer>
+
+    <script>
+        function openLightbox(imgUrl) {
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lightbox-img').src = imgUrl;
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>

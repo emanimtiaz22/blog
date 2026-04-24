@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title><%= title %> - My Blog</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">?? My Blog</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/posts">Posts</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Search Posts</h1>
+        <form action="/search" method="GET" class="search-form">
+            <div class="search-box">
+                <input type="text" name="q" placeholder="Search..." value="<%= query || '' %>">
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </form>
+        
+        <% if(query) { %>
+            <p>Found <%= posts.length %> results for "<%= query %>"</p>
+            <div class="posts-grid">
+                <% posts.forEach(post => { %>
+                    <div class="post-card">
+                        <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+                        <p><%= post.excerpt %></p>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+    <footer><div class="container"><p>&copy; 2026 My Blog</p></div></footer>
+</body>
+</html>

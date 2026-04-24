@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - My Blog</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">📝 My Blog</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/posts/new">Create Post</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>My Posts</h1>
+        
+        <% if (posts.length === 0) { %>
+            <div class="empty-state">
+                <p>You haven't created any posts yet.</p>
+                <a href="/posts/new" class="btn btn-primary">Create Your First Post</a>
+            </div>
+        <% } else { %>
+            <div class="posts-grid">
+                <% posts.forEach(post => { %>
+                    <article class="post-card">
+                        <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+                        <div class="post-meta">
+                            <span>✍️ <%= post.author %></span>
+                            <span>📅 <%= post.createdAt %></span>
+                        </div>
+                        <p class="excerpt"><%= post.excerpt %></p>
+                        <div class="post-actions">
+                            <a href="/posts/<%= post.id %>/edit" class="btn btn-secondary">✏️ Edit</a>
+                            <form action="/api/posts/<%= post.id %>?_method=DELETE" method="POST" class="delete-form" onsubmit="return confirm('Delete this post?');">
+                                <button type="submit" class="btn btn-danger">🗑️ Delete</button>
+                            </form>
+                        </div>
+                    </article>
+                <% }) %>
+            </div>
+        <% } %>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 My Blog. Built with Node.js + Express</p>
+        </div>
+    </footer>
+</body>
+</html>

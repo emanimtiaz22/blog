@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - My Blog</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="hero">
+        <div>
+            <img src="https://cdn-icons-png.flaticon.com/512/2719/2719209.png" width="80">
+            <h1>Welcome to My Blog</h1>
+            <a href="/posts/new" class="btn btn-primary">Create Post</a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">?? My Blog</a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/posts">All Posts</a>
+                <a href="/about">About</a>
+                <a href="/contact">Contact</a>
+                <a href="/posts/new">Create</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Latest Posts</h1>
+        <div class="posts-grid">
+            <% if(posts.length === 0) { %>
+                <p>No posts yet. Create your first post!</p>
+            <% } %>
+            <% posts.slice(0, 6).forEach(post => { %>
+                <div class="post-card">
+                    <% if(post.image) { %>
+                        <div class="card-image">
+                            <img src="<%= post.image %>" alt="<%= post.title %>" onclick="openLightbox('<%= post.image %>')">
+                        </div>
+                    <% } else { %>
+                        <div class="card-image no-image">
+                            <div class="no-image-text">?? No Image</div>
+                        </div>
+                    <% } %>
+                    <h2><a href="/posts/<%= post.id %>"><%= post.title %></a></h2>
+                    <div class="post-meta">
+                        <span>?? <%= post.author %></span>
+                        <span>?? <%= post.createdAt %></span>
+                    </div>
+                    <p class="excerpt"><%= post.excerpt %></p>
+                    <a href="/posts/<%= post.id %>" class="btn btn-secondary">Read More ?</a>
+                </div>
+            <% }) %>
+        </div>
+    </main>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 My Blog. Built with Node.js + Express</p>
+        </div>
+    </footer>
+
+    <script>
+        function openLightbox(imgUrl) {
+            document.getElementById('lightbox').style.display = 'flex';
+            document.getElementById('lightbox-img').src = imgUrl;
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+</body>
+</html>
